@@ -1,0 +1,41 @@
+# vkravets.com — статичный сайт-резюме из ветки main, клон в /opt/vkravets на дроплете,
+# смонтирован в контейнер Caddy как /srv/vkravets (только чтение, /opt/n8n/docker-compose.yml).
+# Блок дописывается в /opt/n8n/Caddyfile рядом с corepulsedev.com, n8n и api.
+# Запасной вариант — GitHub Pages: не выключать, при откате вернуть DNS (deploy/README.md).
+
+www.vkravets.com {
+	redir https://vkravets.com{uri} 301
+}
+
+vkravets.com {
+	root * /srv/vkravets
+	encode zstd gzip
+
+	# Служебное из репозитория наружу не отдаём
+	@private path /.git /.git/* /.github/* /deploy/* /src/* /README.md /CNAME /.nojekyll /.gitignore
+	respond @private 404
+
+	try_files {path} {path}/index.html
+	file_server
+
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
+
+	# Стили и скрипты встроены в страницы (src/build.py) — отсюда 'unsafe-inline';
+	# внешних скриптов, шрифтов и запросов нет.
+	header {
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Frame-Options "DENY"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		-Server
+	}
+
+	@static path /fonts/* /*.png /*.ico /*.svg
+	header @static Cache-Control "public, max-age=604800"
+}
