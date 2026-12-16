@@ -116,6 +116,9 @@ a.cert:hover{background:var(--ink);color:var(--paper)}
 .foot-h{font:400 clamp(44px,7vw,72px)/1.05 var(--serif)}
 .foot-p{color:var(--muted);margin:12px auto 0;max-width:46ch}
 .foot .ctas{justify-content:center}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;list-style:none;padding:0;margin:18px 0 0;font:500 13px var(--mono)}
+.socials a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none}
+.socials a:hover{color:var(--ink);text-decoration:underline}
 .copy{margin-top:56px;font-size:13px;color:var(--faint)}
 
 /* reveal */

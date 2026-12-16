@@ -63,9 +63,9 @@ def page(c):
     nav = c["nav"]
     alts = "\n".join(f'<link rel="alternate" hreflang="{l["lang"]}" href="{SITE}{l["path"]}">' for l in LANGS)
     person = {"@context": "https://schema.org", "@type": "Person", "name": "Vasyl Kravets", "alternateName": ["Василь Кравець", "Василий Кравец"],
-              "jobTitle": "AI Automation & Web Developer", "url": SITE + "/", "email": "mailto:hello@corepulsedev.com",
+              "jobTitle": "AI Assistants & Automation Builder", "url": SITE + "/", "email": "mailto:hello@corepulsedev.com",
               "address": {"@type": "PostalAddress", "addressLocality": "Vaughan", "addressRegion": "ON", "addressCountry": "CA"},
-              "sameAs": ["https://www.linkedin.com/in/kravetsCP", "https://corepulsedev.com"], "knowsLanguage": ["en", "uk", "ru"]}
+              "sameAs": ["https://www.linkedin.com/in/kravetsCP", "https://corepulsedev.com", "https://github.com/Gluk-ai"], "knowsLanguage": ["en", "uk", "ru"]}
     preload_sub = "cyrillic" if c["lang"] != "en" else "latin"
     preloads = "\n".join(f'<link rel="preload" href="/fonts/{s}-{preload_sub}-{w}-normal.woff2" as="font" type="font/woff2" crossorigin>'
                          for s, w in ((SERIF, 400), ("caveat", 500), ("inter-tight", 400)))
@@ -109,7 +109,7 @@ def page(c):
 <meta property="og:title" content="{esc_attr(c["title"])}">
 <meta property="og:description" content="{esc_attr(c["og_description"])}">
 <meta property="og:url" content="{SITE}{c["path"]}">
-<meta property="og:image" content="{SITE}/og-image.png?v=20261126">
+<meta property="og:image" content="{SITE}/og-image.png?v=20261216">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -211,8 +211,15 @@ def page(c):
     <div class="ctas rv">
       <a class="btn" href="mailto:hello@corepulsedev.com">hello@corepulsedev.com</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/kravetsCP" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn ghost" href="https://wa.me/13659902102" target="_blank" rel="noopener">{c["try_wa"]}</a>
       <a class="btn ghost" href="/Vasyl-Kravets-Resume.pdf" download>{c["pdf_short"]}</a>
     </div>
+    <ul class="socials rv">
+      <li><a href="https://github.com/Gluk-ai" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/company/corepulsedev" target="_blank" rel="noopener">CorePulse · LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/corepulsedev" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.threads.com/@corepulsedev" target="_blank" rel="noopener">Threads</a></li>
+    </ul>
     <p class="copy">{c["copy"]}</p>
   </div>
 </footer>
