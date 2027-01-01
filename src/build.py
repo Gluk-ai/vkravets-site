@@ -241,5 +241,6 @@ with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     urls = "".join(f'<url><loc>{SITE}{c["path"]}</loc><lastmod>2026-11-02</lastmod>'
                    + "".join(f'<xhtml:link rel="alternate" hreflang="{l["lang"]}" href="{SITE}{l["path"]}"/>' for l in LANGS)
                    + "</url>" for c in LANGS)
+    urls += f'<url><loc>{SITE}/core/</loc><lastmod>2026-11-26</lastmod></url>'  # core/index.html is hand-written, English only
     f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}</urlset>\n')
 print("built", [c["path"] for c in LANGS], "serif:", SERIF_NAME, "->", OUT)
